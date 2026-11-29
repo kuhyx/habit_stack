@@ -28,9 +28,10 @@ main() {
 
     # Two test isolates, not one per core: the default (16 here) peaked past
     # the 4 GiB gate cap and was OOM-killed (2026-11-19). 13 test files run
-    # fine two at a time.
-    echo "==> flutter test --concurrency=2"
-    flutter test --concurrency=2
+    # fine two at a time. --coverage writes coverage/lcov.info so the
+    # no-limit runner's coverage-gaps check finds it.
+    echo "==> flutter test --coverage --concurrency=2"
+    flutter test --coverage --concurrency=2
 
     echo "CI mirror passed."
 }

@@ -1,0 +1,47 @@
+{
+  "format": "lcov",
+  "total": {
+    "files": 3,
+    "missed_lines": 6,
+    "missed_branches": 0
+  },
+  "shown": 3,
+  "files": [
+    {
+      "path": "lib/services/document_store_io.dart",
+      "percent_covered": 86.67,
+      "missed": 2,
+      "missed_lines": "43-44",
+      "missed_line_numbers": [
+        43,
+        44
+      ],
+      "missed_branch_count": 0,
+      "missed_branch_lines": []
+    },
+    {
+      "path": "lib/services/habit_storage_service.dart",
+      "percent_covered": 96.61,
+      "missed": 2,
+      "missed_lines": "44, 46",
+      "missed_line_numbers": [
+        44,
+        46
+      ],
+      "missed_branch_count": 0,
+      "missed_branch_lines": []
+    },
+    {
+      "path": "lib/ui/theme.dart",
+      "percent_covered": 93.1,
+      "missed": 2,
+      "missed_lines": "126, 128",
+      "missed_line_numbers": [
+        126,
+        128
+      ],
+      "missed_branch_count": 0,
+      "missed_branch_lines": []
+    }
+  ]
+}
