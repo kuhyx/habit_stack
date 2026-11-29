@@ -15,16 +15,20 @@
 set -euo pipefail
 
 readonly SHARED_GATE="${UTILS_ROOT:-$HOME/src/utils}/scripts/gate_stamp.sh"
+readonly LOCAL_GATE="$(dirname "$0")/gate_stamp_local.sh"
 
 main() {
-    if [[ ! -x "$SHARED_GATE" ]]; then
-        echo "Error: shared gate-stamp tool not found at $SHARED_GATE" >&2
-        echo "       Clone github.com/kuhyx/utils to ~/src/utils, or set" >&2
-        echo "       UTILS_ROOT to where it lives." >&2
+    local gate=""
+    if [[ -x "$LOCAL_GATE" ]]; then
+        gate="$LOCAL_GATE"
+    elif [[ -x "$SHARED_GATE" ]]; then
+        gate="$SHARED_GATE"
+    else
+        echo "Error: gate-stamp tool not found at $LOCAL_GATE or $SHARED_GATE" >&2
         exit 1
     fi
 
-    exec bash "$SHARED_GATE" "$@"
+    exec bash "$gate" "$@"
 }
 
 main "$@"
